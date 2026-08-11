@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Ticket #{{ ticket.id }}{% endblock %}
+{% block content %}
+<div class="detail-grid">
+    <section class="form-card">
+        <h1>Ticket #{{ ticket.id }}</h1>
+        <p class="muted">Created {{ ticket.created_at }}</p>
+
+        <div class="ticket-info">
+            <p><strong>Customer:</strong> {{ ticket.customer_name }}</p>
+            <p><strong>Email:</strong> {{ ticket.email }}</p>
+            <p><strong>Category:</strong> {{ ticket.category }}</p>
+            <p><strong>Priority:</strong> {{ ticket.priority }}</p>
+            <p><strong>Subject:</strong> {{ ticket.subject }}</p>
+        </div>
+
+        <h3>Customer Issue</h3>
+        <div class="issue">{{ ticket.description }}</div>
+
+        <h3>Resolution</h3>
+        <div class="issue">{{ ticket.resolution or 'No resolution added yet.' }}</div>
+    </section>
+
+    <section class="form-card">
+        <h2>Update Ticket</h2>
+        <form method="post">
+            <label>Status</label>
+            <select name="status">
+                {% for s in ['Open','In Progress','Resolved'] %}
+                <option {% if ticket.status == s %}selected{% endif %}>{{ s }}</option>
+                {% endfor %}
+            </select>
+
+            <label>Resolution Notes</label>
+            <textarea name="resolution" rows="10" placeholder="Describe the action taken...">{{ ticket.resolution }}</textarea>
+
+            <button class="button" type="submit">Save Update</button>
+        </form>
+    </section>
+</div>
+{% endblock %}

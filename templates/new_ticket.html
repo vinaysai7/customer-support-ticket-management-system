@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}New Ticket{% endblock %}
+{% block content %}
+<div class="form-card">
+    <h1>Create Support Ticket</h1>
+    <p>Capture the customer's issue clearly so it can be resolved efficiently.</p>
+
+    <form method="post">
+        <label>Customer Name *</label>
+        <input name="customer_name" value="{{ form.get('customer_name','') }}" required>
+
+        <label>Email *</label>
+        <input type="email" name="email" value="{{ form.get('email','') }}" required>
+
+        <div class="two">
+            <div>
+                <label>Category *</label>
+                <select name="category" required>
+                    <option value="">Select category</option>
+                    {% for c in ['Account','Billing','Technical','Order','Delivery','Other'] %}
+                    <option {% if form.get('category') == c %}selected{% endif %}>{{ c }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div>
+                <label>Priority *</label>
+                <select name="priority" required>
+                    {% for p in ['Low','Medium','High'] %}
+                    <option {% if form.get('priority') == p %}selected{% endif %}>{{ p }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+
+        <label>Subject *</label>
+        <input name="subject" value="{{ form.get('subject','') }}" required>
+
+        <label>Issue Description *</label>
+        <textarea name="description" rows="7" required>{{ form.get('description','') }}</textarea>
+
+        <button class="button" type="submit">Create Ticket</button>
+    </form>
+</div>
+{% endblock %}
